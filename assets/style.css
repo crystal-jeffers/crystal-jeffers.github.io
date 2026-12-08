@@ -2281,3 +2281,8 @@ details.case .linked-project[open] .when-closed { display: none; }
 .proof-toggle[aria-expanded="true"] .proof-toggle-plus::after { transform: translate(-50%, -50%) rotate(0deg); }
 .proof-toggle:focus-visible { outline: 2px solid var(--color-orange); outline-offset: 3px; border-radius: 6px; }
 .proofs[hidden] { display: none !important; }
+
+/* Dec 8: signals live inside In practice */
+.proofs-wrap[hidden] { display: none !important; }
+.proofs-wrap .signals-intro { margin: 0 0 0.4rem; font-weight: 600; }
+.proofs-wrap .signals { margin-bottom: 0.9rem; }

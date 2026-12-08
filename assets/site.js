@@ -259,29 +259,6 @@
     plus.className = "case-plus";
     plus.setAttribute("aria-controls", det.id);
     if (links) links.insertBefore(plus, links.firstChild);
-    // The play button beside the + opens Media at the video
-    var mediaIdx = -1;
-    panels.forEach(function (pn, k) { if (pn.getAttribute("data-tab") === "media") mediaIdx = k; });
-    if (mediaIdx >= 0 && links) {
-      var play = document.createElement("button");
-      play.type = "button";
-      play.className = "case-play";
-      var ready = !!panels[mediaIdx].querySelector(":scope .media-set > .media-pane[data-pane='video'] .yt");
-      play.setAttribute("aria-label", ready ? "Watch the video" : "Watch the video (coming soon)");
-      play.title = ready ? "Watch the video" : "Video coming soon";
-      play.innerHTML = '<span class="play-icon" aria-hidden="true"></span>';
-      play.addEventListener("click", function () {
-        det.open = true;
-        pick(mediaIdx, false);
-        var set = panels[mediaIdx].querySelector(".media-set");
-        if (set && set.pickPane) set.panes.forEach(function (pn, j) { if (pn.getAttribute("data-pane") === "video") set.pickPane(j); });
-        window.requestAnimationFrame(function () {
-          var top = (tabs[mediaIdx] || panels[mediaIdx]).getBoundingClientRect().top;
-          window.scrollBy({ top: top - 100, behavior: calm ? "auto" : "smooth" });
-        });
-      });
-      links.insertBefore(play, plus.nextSibling);
-    }
     var sync = function () {
       var open = det.open;
       plus.setAttribute("aria-expanded", open ? "true" : "false");
@@ -1621,7 +1598,7 @@
   });
   Array.prototype.forEach.call(document.querySelectorAll(".process .proof-label"), function (label, n) {
     var list = label.nextElementSibling;
-    if (!list || !list.classList.contains("proofs")) return;
+    if (!list || !(list.classList.contains("proofs") || list.classList.contains("proofs-wrap"))) return;
     if (!list.id) list.id = "proofs-" + n;
     var btn = document.createElement("button");
     btn.type = "button";
