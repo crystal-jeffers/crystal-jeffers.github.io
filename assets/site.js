@@ -289,6 +289,7 @@
       plus.title = open ? "Hide details" : "The challenge, build, and impact";
       if (!plus.firstChild) plus.innerHTML = '<span class="plus-icon" aria-hidden="true"></span>';
       if (card) card.classList.toggle("is-open", open);
+      if (card && open) card.classList.add("was-opened");
     };
     plus.addEventListener("click", function () { det.open = !det.open; });
     det.addEventListener("toggle", sync);
@@ -1608,4 +1609,32 @@
   io.observe(row);
   if (hint) hint.querySelector(".lens-hint-x").addEventListener("click", finish);
   btns.forEach(function (b) { b.addEventListener("click", finish); });
+})();
+
+/* ---------- Dec 8: What I bring cards turn over; In practice opens with a + ---------- */
+(function () {
+  Array.prototype.forEach.call(document.querySelectorAll(".bring-flip"), function (card) {
+    card.addEventListener("click", function () {
+      var on = card.classList.toggle("flipped");
+      card.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".process .proof-label"), function (label, n) {
+    var list = label.nextElementSibling;
+    if (!list || !list.classList.contains("proofs")) return;
+    if (!list.id) list.id = "proofs-" + n;
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "proof-toggle";
+    btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-controls", list.id);
+    btn.innerHTML = '<span class="proof-toggle-label">In practice</span><span class="proof-toggle-plus" aria-hidden="true"></span>';
+    label.replaceWith(btn);
+    list.hidden = true;
+    btn.addEventListener("click", function () {
+      var open = list.hidden;
+      list.hidden = !open;
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  });
 })();

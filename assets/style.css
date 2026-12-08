@@ -2231,3 +2231,53 @@ details.case .linked-project[open] .when-closed { display: none; }
 .hero-banner p.hero-links .hero-link { white-space: normal; margin: 0; }
 .project .retired-note { font-size: 0.78rem; font-style: italic; color: #707070; white-space: nowrap; }
 .lens-ask { margin-bottom: 0.6rem; }
+
+/* + nudges until the card has been opened once */
+@keyframes plus-nudge {
+  0%, 72%, 100% { transform: none; box-shadow: 0 0 0 0 rgba(255, 106, 0, 0); }
+  78% { transform: translateY(-4px) scale(1.08); box-shadow: 0 0 0 6px rgba(255, 106, 0, 0.25); }
+  84% { transform: none; }
+  90% { transform: translateY(-2px); box-shadow: 0 0 0 0 rgba(255, 106, 0, 0); }
+}
+.project:not(.was-opened) .case-plus { animation: plus-nudge 3.2s ease-in-out 1s infinite; }
+@media (prefers-reduced-motion: reduce) { .project:not(.was-opened) .case-plus { animation: none; } }
+
+/* ---------- Dec 8: What I bring as flip cards, closer titles, full width ---------- */
+.ripple { max-width: none; }
+.bring-flip {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 0.75rem;
+  width: 100%; min-height: 52px; padding: 0.6rem 0.85rem 0.6rem 1rem;
+  font: inherit; text-align: left; cursor: pointer; color: var(--color-black);
+}
+.bring-flip .bf-face { grid-column: 1; grid-row: 1; font-size: 0.97rem; line-height: 1.4; transition: opacity 0.25s ease, transform 0.35s ease; }
+.bring-flip .bf-front { font-weight: 700; }
+.bring-flip .bf-back { color: #2b2b2b; opacity: 0; transform: rotateX(90deg); }
+.bring-flip.flipped .bf-front { opacity: 0; transform: rotateX(-90deg); }
+.bring-flip.flipped .bf-back { opacity: 1; transform: none; }
+.bring-flip .bf-icon {
+  grid-column: 2; grid-row: 1; width: 30px; height: 30px; border-radius: 50%;
+  background: var(--color-orange) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M12.5 6.5A5 5 0 0 0 3.6 5M3.5 9.5A5 5 0 0 0 12.4 11' fill='none' stroke='%23161616' stroke-width='1.8' stroke-linecap='round'/%3E%3Cpath d='M3 2.5v3h3M13 13.5v-3h-3' fill='none' stroke='%23161616' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px no-repeat;
+  transition: transform 0.35s ease;
+}
+.bring-flip.flipped .bf-icon { transform: rotate(180deg); }
+.bring-flip.flipped { background: #ffefe2; }
+.bring-flip:focus-visible { outline: 2px solid var(--color-orange); outline-offset: 3px; }
+@media (min-width: 700px) {
+  .ripple > li { grid-template-columns: 10rem 1fr; gap: 0 0.5rem; }
+  .ripple > li > .bring-item { margin-left: 0; }
+  .ripple .ripple-tag .ripple-cover { width: calc(100% + 0.5rem); }
+}
+@media (prefers-reduced-motion: reduce) { .bring-flip .bf-face { transition: none; transform: none !important; } }
+
+/* ---------- Dec 8: In practice opens with a + ---------- */
+.proof-toggle {
+  display: inline-flex; align-items: center; gap: 0.55rem; margin: 0.4rem 0 0.5rem; padding: 0;
+  border: 0; background: none; font: inherit; cursor: pointer;
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: #5c5c5c;
+}
+.proof-toggle-plus { position: relative; width: 24px; height: 24px; border-radius: 50%; background: var(--color-orange); }
+.proof-toggle-plus::before, .proof-toggle-plus::after { content: ""; position: absolute; left: 50%; top: 50%; width: 11px; height: 2px; background: #161616; transform: translate(-50%, -50%); transition: transform 0.25s ease; }
+.proof-toggle-plus::after { transform: translate(-50%, -50%) rotate(90deg); }
+.proof-toggle[aria-expanded="true"] .proof-toggle-plus::after { transform: translate(-50%, -50%) rotate(0deg); }
+.proof-toggle:focus-visible { outline: 2px solid var(--color-orange); outline-offset: 3px; border-radius: 6px; }
+.proofs[hidden] { display: none !important; }
