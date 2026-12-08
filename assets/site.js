@@ -148,6 +148,15 @@
      tab (The Challenge, What I Built, Details, Business Impact, Gallery).
      Clicking a card's thumbnail opens the card straight to its Gallery. */
   var openGallery = function () {};
+  // Tab order on every card: Media, The Challenge, What I Built, Business Impact, Details
+  var TAB_ORDER = ["media", "challenge", "built", "impact", "details"];
+  var orderPanels = function (folder) {
+    var ps = Array.prototype.slice.call(folder.querySelectorAll(":scope > .card-panel"));
+    var rank = function (pn) { var i = TAB_ORDER.indexOf(pn.getAttribute("data-tab")); return i < 0 ? 99 : i; };
+    ps.sort(function (a, b) { return rank(a) - rank(b); });
+    ps.forEach(function (pn) { folder.appendChild(pn); });
+    return ps;
+  };
   each(".project details.case", function (det, n) {
     var card = det.closest(".project");
     var base = card && card.id ? card.id : "card-" + n;
@@ -192,7 +201,7 @@
     var body = det.querySelector(".case-body");
     // The card's own folder only; a connected project inside it gets its own tabs (2c-2).
     var folder = body ? body.querySelector(":scope > .card-folder") : null;
-    var panels = folder ? Array.prototype.slice.call(folder.querySelectorAll(":scope > .card-panel")) : [];
+    var panels = folder ? orderPanels(folder) : [];
     var tabs = [];
     if (folder && panels.length) {
       var list = document.createElement("div");
@@ -249,7 +258,7 @@
     plus.type = "button";
     plus.className = "case-plus";
     plus.setAttribute("aria-controls", det.id);
-    if (links) links.appendChild(plus);
+    if (links) links.insertBefore(plus, links.firstChild);
     // The play button beside the + opens Media at the video
     var mediaIdx = -1;
     panels.forEach(function (pn, k) { if (pn.getAttribute("data-tab") === "media") mediaIdx = k; });
@@ -271,7 +280,7 @@
           window.scrollBy({ top: top - 100, behavior: calm ? "auto" : "smooth" });
         });
       });
-      links.appendChild(play);
+      links.insertBefore(play, plus.nextSibling);
     }
     var sync = function () {
       var open = det.open;
@@ -328,7 +337,7 @@
     var folder = lp.querySelector(".card-folder");
     if (!folder) return;
     var base = lp.id || "linked";
-    var panels = Array.prototype.slice.call(folder.querySelectorAll(":scope > .card-panel"));
+    var panels = orderPanels(folder);
     var list = document.createElement("div");
     list.className = "card-tabs";
     list.setAttribute("role", "tablist");
@@ -1566,7 +1575,7 @@
   var bar = document.querySelector(".lens-bar");
   var row = bar && bar.querySelector(".lens-buttons");
   var hint = bar && bar.querySelector(".lens-hint");
-  if (!row || !hint || !("IntersectionObserver" in window)) return;
+  if (!row || !("IntersectionObserver" in window)) return;
   var btns = Array.prototype.slice.call(row.querySelectorAll(".lens"));
   var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var done = false, loop = null, timers = [];
@@ -1580,19 +1589,23 @@
   var stopLoop = function () { clearInterval(loop); loop = null; timers.forEach(clearTimeout); timers = []; };
   var finish = function () {
     done = true; stopLoop();
-    hint.classList.remove("in");
-    setTimeout(function () { hint.hidden = true; }, 300);
+    if (hint) {
+      hint.classList.remove("in");
+      setTimeout(function () { hint.hidden = true; }, 300);
+    }
     io.disconnect();
   };
   var io = new IntersectionObserver(function (es) {
     if (done) return;
     if (es[0].isIntersecting) {
-      hint.hidden = false;
-      requestAnimationFrame(function () { hint.classList.add("in"); });
+      if (hint) {
+        hint.hidden = false;
+        requestAnimationFrame(function () { hint.classList.add("in"); });
+      }
       if (!loop) { spark(); loop = setInterval(spark, 5000); }
     } else stopLoop();
   }, { threshold: 1, rootMargin: "-80px 0px 0px 0px" });
   io.observe(row);
-  hint.querySelector(".lens-hint-x").addEventListener("click", finish);
+  if (hint) hint.querySelector(".lens-hint-x").addEventListener("click", finish);
   btns.forEach(function (b) { b.addEventListener("click", finish); });
 })();

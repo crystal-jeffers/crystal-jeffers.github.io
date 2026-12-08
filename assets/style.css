@@ -2074,7 +2074,7 @@ main:focus { outline: none; }
    a touch more line height, and no scaling. */
 .tabs-on .card-folder { background: #fff; border-color: #d9d9d5; padding: 1.3rem 1.5rem 1.4rem; }
 .case-body p, .case-body p.built-summary { font-size: 1.0625rem; line-height: 1.7; color: #1a1a1a; text-wrap: pretty; }
-.card-panel > p, .card-panel .build-list, .card-panel .bi-hint, .card-panel .pane-intro, .linked-intro { max-width: 66ch; }
+.card-panel > p, .card-panel .build-list, .card-panel .bi-hint, .card-panel .pane-intro, .linked-intro { max-width: none; }
 .card-panel > p + p { margin-top: 0.9em; }
 .card-panel p.built-summary { font-size: 1.15rem; line-height: 1.6; font-weight: 500; }
 .build-item { padding: 0.65rem 2.4rem 0.65rem 0.9rem; }
@@ -2223,3 +2223,11 @@ details.case .linked-project[open] .when-closed { display: none; }
   100% { transform: none; box-shadow: 0 0 0 0 rgba(255,138,31,0); }
 }
 @media (prefers-reduced-motion: reduce) { .lens-hint { transition: none; } .lens.zapped { animation: none; } }
+
+/* =========================================================================
+   Dec 8: hero links on their own row, retired note, no filter tip
+   ========================================================================= */
+.hero-banner p.hero-links { display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; margin: 0.75rem 0 0; }
+.hero-banner p.hero-links .hero-link { white-space: normal; margin: 0; }
+.project .retired-note { font-size: 0.78rem; font-style: italic; color: #707070; white-space: nowrap; }
+.lens-ask { margin-bottom: 0.6rem; }
